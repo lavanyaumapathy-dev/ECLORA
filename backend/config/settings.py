@@ -8,6 +8,7 @@ ALLOWED_HOSTS=os.getenv("ALLOWED_HOSTS","localhost,127.0.0.1").split(",")
 INSTALLED_APPS=["django.contrib."+a for a in("admin","auth","contenttypes","sessions","messages","staticfiles")]+["core"]
 MIDDLEWARE=["django.middleware.security.SecurityMiddleware","django.contrib.sessions.middleware.SessionMiddleware","django.middleware.common.CommonMiddleware","django.middleware.csrf.CsrfViewMiddleware","django.contrib.auth.middleware.AuthenticationMiddleware","django.contrib.messages.middleware.MessageMiddleware"]
 ROOT_URLCONF="config.urls"
+WSGI_APPLICATION = "config.wsgi.application"
 TEMPLATES=[{"BACKEND":"django.template.backends.django.DjangoTemplates","DIRS":[BASE/"templates"],"APP_DIRS":True,"OPTIONS":{"context_processors":["django.template.context_processors.request","django.contrib.auth.context_processors.auth","django.contrib.messages.context_processors.messages"]}}]
 if os.getenv("DATABASE_URL"):
     tmpPostgres = urlparse(os.getenv("DATABASE_URL"))
